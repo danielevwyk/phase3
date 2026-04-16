@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KELD Matrix Consulting | Governance Integration & Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B3E;
+    --navy-mid: #1A2F5E;
+    --navy-light: #253F7A;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E9C4;
+    --cream: #F8F4EC;
+    --white: #FFFFFF;
+    --text-dark: #0D1B3E;
+    --text-mid: #3A4B6E;
+    --text-muted: #7A8BAA;
+    --border: rgba(201,168,76,0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+ 
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,27,62,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+  }
+  .nav-logo span { color: var(--white); font-weight: 400; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.5rem 1.4rem;
+    border: 1px solid var(--gold);
+    color: var(--gold); background: transparent;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy); }
+ 
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; max-width: 780px; }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 500; line-height: 1.05;
+    margin-bottom: 2rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1rem; line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px; margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; gap: 1.2rem; align-items: center; }
+  .btn-primary {
+    padding: 0.85rem 2.2rem;
+    background: var(--gold); color: var(--navy);
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-ghost {
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--white); }
+  .hero-stats {
+    position: absolute; right: 4rem; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 2.5rem;
+  }
+  .stat-item { text-align: right; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 600; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-top: 0.3rem;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+ 
+  /* ── SECTION SHELL ── */
+  section { padding: 7rem 4rem; }
+  .section-header { margin-bottom: 4rem; }
+  .section-tag {
+    font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-tag::after { content:''; flex:1; height:1px; background:var(--border); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 500; line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-desc {
+    font-size: 0.95rem; line-height: 1.85;
+    color: rgba(255,255,255,0.55);
+    max-width: 560px; margin-top: 1rem;
+  }
+  .gold-divider {
+    width: 60px; height: 2px; background: var(--gold);
+    margin: 1.5rem 0;
+  }
+ 
+  /* ── ABOUT ── */
+  #about { background: var(--navy); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+  .about-left {}
+  .about-right { padding-top: 1rem; }
+  .about-mission {
+    border-left: 2px solid var(--gold);
+    padding: 1.5rem 2rem;
+    background: rgba(201,168,76,0.04);
+    margin-bottom: 2.5rem;
+  }
+  .about-mission p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; line-height: 1.7;
+    font-style: italic; color: rgba(255,255,255,0.85);
+  }
+  .about-body { font-size: 0.92rem; line-height: 1.9; color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; }
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin-top: 2rem; }
+  .service-card {
+    background: var(--navy);
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: rgba(201,168,76,0.06); }
+  .service-icon {
+    width: 32px; height: 32px; margin-bottom: 1rem;
+    border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center;
+  }
+  .service-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .service-card h4 {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .service-card p { font-size: 0.82rem; line-height: 1.7; color: rgba(255,255,255,0.5); }
+  .boundaries-box {
+    margin-top: 2.5rem;
+    border: 1px solid var(--border); padding: 1.5rem;
+  }
+  .boundaries-box h4 {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-bottom: 1rem;
+  }
+  .boundary-item {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    font-size: 0.82rem; color: rgba(255,255,255,0.45);
+    padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    line-height: 1.5;
+  }
+  .boundary-item:last-child { border-bottom: none; }
+  .boundary-item::before { content: '×'; color: rgba(201,168,76,0.4); flex-shrink: 0; font-size: 1rem; }
+ 
+  /* ── PROBLEM ── */
+  #problem { background: #0A1530; }
+  .problem-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .problem-statement {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    margin-top: 2rem;
+    position: relative;
+  }
+  .problem-statement::before {
+    content: '"'; position: absolute; top: -0.5rem; left: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; color: var(--gold); opacity: 0.2; line-height: 1;
+  }
+  .problem-statement p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; line-height: 1.75;
+    color: rgba(255,255,255,0.85);
+  }
+  .problem-statement p strong { color: var(--gold); font-weight: 600; }
+  .problem-right {}
+  .problem-factors { margin-top: 0; }
+  .factor-item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: grid; grid-template-columns: 36px 1fr; gap: 1rem; align-items: start;
+  }
+  .factor-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; color: var(--gold); opacity: 0.4; line-height: 1;
+  }
+  .factor-content h4 {
+    font-size: 0.82rem; letter-spacing: 0.08em;
+    color: var(--white); margin-bottom: 0.4rem;
+  }
+  .factor-content p { font-size: 0.82rem; line-height: 1.7; color: rgba(255,255,255,0.5); }
+  .fact-strip {
+    margin-top: 3rem;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+  }
+  .fact-box {
+    background: #0A1530; padding: 1.5rem 1.2rem; text-align: center;
+  }
+  .fact-box .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem; font-weight: 600; color: var(--gold);
+  }
+  .fact-box .lbl { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 0.3rem; line-height: 1.4; }
+ 
+  /* ── EMPATHY ── */
+  #empathy { background: var(--navy); }
+  .empathy-layout {}
+  .stakeholder-tabs { display: flex; gap: 0; margin-bottom: 3rem; border-bottom: 1px solid var(--border); }
+  .tab-btn {
+    padding: 0.9rem 2rem;
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    background: none; border: none; color: rgba(255,255,255,0.4);
+    cursor: pointer; position: relative; transition: color 0.2s;
+  }
+  .tab-btn.active { color: var(--gold); }
+  .tab-btn.active::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+    height: 1px; background: var(--gold);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .empathy-card {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1px; background: var(--border);
+  }
+  .empathy-quadrant { background: var(--navy); padding: 2rem 1.75rem; }
+  .empathy-quadrant h3 {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .empathy-item {
+    font-size: 0.83rem; line-height: 1.7; color: rgba(255,255,255,0.6);
+    padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    padding-left: 1rem; position: relative;
+  }
+  .empathy-item:last-child { border-bottom: none; }
+  .empathy-item::before {
+    content: '▸'; position: absolute; left: 0;
+    color: var(--gold); font-size: 0.6rem; top: 0.55rem;
+  }
+  .scenario-box {
+    margin-top: 2rem;
+    background: rgba(201,168,76,0.04); border-left: 2px solid var(--gold);
+    padding: 2rem;
+  }
+  .scenario-box h4 {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .scenario-box p { font-size: 0.88rem; line-height: 1.85; color: rgba(255,255,255,0.6); }
+  .scenario-box p strong { color: rgba(255,255,255,0.85); }
+ 
+  /* ── PLACEHOLDER ── */
+  #solution { background: #0A1530; }
+  .placeholder-container {
+    border: 1px dashed rgba(201,168,76,0.3);
+    padding: 5rem 3rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .placeholder-container::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .ph-inner { position: relative; }
+  .ph-icon {
+    width: 64px; height: 64px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 2rem;
+  }
+  .ph-icon svg { width: 28px; height: 28px; stroke: var(--gold); fill: none; stroke-width: 1.2; }
+  .ph-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 500; color: rgba(255,255,255,0.35);
+    margin-bottom: 1rem;
+  }
+  .ph-desc { font-size: 0.85rem; color: rgba(255,255,255,0.25); max-width: 420px; margin: 0 auto; line-height: 1.75; }
+  .ph-tags { display: flex; gap: 0.75rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+  .ph-tag {
+    padding: 0.4rem 1rem; border: 1px solid rgba(201,168,76,0.2);
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(201,168,76,0.35);
+  }
+ 
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--gold);
+  }
+  .footer-tagline { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-top: 0.3rem; }
+  .footer-meta { font-size: 0.75rem; color: rgba(255,255,255,0.25); text-align: right; }
+  .footer-meta p { margin-top: 0.3rem; }
+ 
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    .hero-stats { display: none; }
+    .about-grid, .problem-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .empathy-card { grid-template-columns: 1fr 1fr; }
+    .fact-strip { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-meta { text-align: center; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KELD <span>Matrix Consulting</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#empathy">Stakeholders</a></li>
+    <li><a href="#solution">Solution</a></li>
+  </ul>
+  <a href="#problem" class="nav-cta">View Case</a>
+</nav>
+ 
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Governance Integration & Intelligence</div>
+    <h1 class="hero-title">
+      Bridging the gap between<br>
+      <em>mine-floor reality</em><br>
+      and enterprise reporting
+    </h1>
+    <p class="hero-sub">
+      KELD Matrix Consulting builds governance intelligence layers for large-scale mining operations — connecting operational data to SAP without replacing a cent of existing investment.
+    </p>
+    <div class="hero-actions">
+      <a href="#about" class="btn-primary">Our Approach</a>
+      <a href="#problem" class="btn-ghost">The Kumba Problem →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number">70%</div>
+      <div class="stat-label">of large miners cite<br>ERP fragmentation</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">30Mt</div>
+      <div class="stat-label">Kumba annual<br>iron ore production</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">R45M</div>
+      <div class="stat-label">single invoice,<br>4 systems to verify</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+ 
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="section-header">
+        <div class="section-tag">01 — Who We Are</div>
+        <h2 class="section-title">Governance <em>intelligence</em><br>built for mining</h2>
+        <div class="gold-divider"></div>
+      </div>
+      <div class="about-mission">
+        <p>We improve the quality of governance and system integration in complex mining environments by strengthening the connection between operational data and reporting systems — when SAP cannot do it alone.</p>
+      </div>
+      <p class="about-body">KELD Matrix Consulting specialises in governance intelligence and digital integration for large mining operations. We build systems that connect mine-floor data with enterprise platforms like SAP — solving the structural gap between operational reality and financial reporting.</p>
+      <p class="about-body">Our architectural approach sits above existing ERP systems, never inside them. We add intelligence without adding risk.</p>
+ 
+      <div class="boundaries-box">
+        <h4>What we do not do</h4>
+        <div class="boundary-item">Replace or modify Kumba's existing SAP S/4HANA system</div>
+        <div class="boundary-item">Offer mining engineering, geotechnical, or blasting services</div>
+        <div class="boundary-item">Provide general cybersecurity or unrelated IT support</div>
+        <div class="boundary-item">Oversee or manage systems after delivery</div>
+        <div class="boundary-item">Serve junior or exploration-stage companies</div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="section-header">
+        <div class="section-tag">Core services</div>
+        <h2 class="section-title">What we <em>build</em></h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+          </div>
+          <h4>Integration Architecture</h4>
+          <p>Intelligence layer sitting above SAP, feeding real-time mine-level data into existing financial and compliance structures.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h4>Real-Time Dashboards</h4>
+          <p>Live visibility over contractor billing, logistics performance, safety events, and capital cost streams.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          </div>
+          <h4>Compliance Automation</h4>
+          <p>Automated generation of King V, JSE, and Mining Charter III scorecards from integrated operational data.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <h4>Contractor Verification</h4>
+          <p>Real-time reconciliation of billing data against GPS-tracked attendance, procurement approvals, and milestone completion.</p>
+        </div>
+      </div>
+      <div style="margin-top:2rem; padding:1.5rem; border:1px solid var(--border);">
+        <p style="font-size:0.8rem; color:rgba(255,255,255,0.4); line-height:1.7;">
+          <span style="color:var(--gold); font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; display:block; margin-bottom:0.5rem;">Target clients</span>
+          Large mining organisations operating across multiple sites, making use of contractor networks, and managing significant capital projects — where information is spread across systems and management depends on consolidated, reliable reporting.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="problem-layout">
+    <div class="problem-left">
+      <div class="section-header">
+        <div class="section-tag">02 — Client Context</div>
+        <h2 class="section-title">The Kumba<br><em>system gap</em></h2>
+        <div class="gold-divider"></div>
+        <p class="section-desc">Kumba Iron Ore operates two mines, a major capital project, and a corridor-dependent supply chain. The governance gap is structural — and urgent.</p>
+      </div>
+      <div class="problem-statement">
+        <p>Kumba Iron Ore's <strong>SAP S/4HANA system</strong> is a standardised ERP platform not specific to the needs of mines. It cannot capture and classify mine-level operational data automatically. Manual reconciliation is therefore necessary — causing <strong>bottlenecks, untrustworthy data,</strong> and governance blind spots that erode Kumba's value.</p>
+      </div>
+      <div class="fact-strip">
+        <div class="fact-box">
+          <div class="num">861km</div>
+          <div class="lbl">Sishen–Saldanha rail corridor length</div>
+        </div>
+        <div class="fact-box">
+          <div class="num">40%+</div>
+          <div class="lbl">Kumba EBITDA margin at risk</div>
+        </div>
+        <div class="fact-box">
+          <div class="num">3–4</div>
+          <div class="lbl">Days lost to month-end reconciliation</div>
+        </div>
+      </div>
+    </div>
+    <div class="problem-right">
+      <div class="section-header">
+        <div class="section-tag">System-level factors</div>
+        <h2 class="section-title">Why this<br>problem <em>exists</em></h2>
+      </div>
+      <div class="problem-factors">
+        <div class="factor-item">
+          <div class="factor-num">01</div>
+          <div class="factor-content">
+            <h4>Standardised ERP, mine-specific reality</h4>
+            <p>Anglo American invested ~$100M in SAP S/4HANA across 56 sites. The system was configured for group-level reporting — not for the mine-floor cost classifications Sishen and Kolomela require.</p>
+          </div>
+        </div>
+        <div class="factor-item">
+          <div class="factor-num">02</div>
+          <div class="factor-content">
+            <h4>UHDMS project amplifies the gap</h4>
+            <p>The ultra-high dense media separation upgrade introduces rapidly multiplying cost streams, contractors, and capital/operating boundary decisions — faster than any manual process can categorise.</p>
+          </div>
+        </div>
+        <div class="factor-item">
+          <div class="factor-num">03</div>
+          <div class="factor-content">
+            <h4>JSE and King V legal exposure</h4>
+            <p>As a JSE-listed entity within Anglo American, inaccurate or delayed disclosures carry direct legal and reputational consequences. The risk is unintentional — caused by architecture, not negligence.</p>
+          </div>
+        </div>
+        <div class="factor-item">
+          <div class="factor-num">04</div>
+          <div class="factor-content">
+            <h4>Corridor dependency compounds the risk</h4>
+            <p>Transnet rail performance directly affects working capital, sales volumes, and stock positioning — but this data is not integrated into Kumba's financial planning systems in real time.</p>
+          </div>
+        </div>
+        <div class="factor-item">
+          <div class="factor-num">05</div>
+          <div class="factor-content">
+            <h4>Contractor governance at board level</h4>
+            <p>Kumba's 2023 Integrated Annual Report publicly discloses contractor management complexity as a board-level operational risk — confirming the need for a governance intelligence layer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- EMPATHY MAPPING -->
+<section id="empathy">
+  <div class="section-header">
+    <div class="section-tag">03 — Stakeholder Insights</div>
+    <h2 class="section-title">Who carries the<br><em>governance burden</em></h2>
+    <div class="gold-divider"></div>
+    <p class="section-desc">Two stakeholders bear this problem in fundamentally different ways — one inside the mine, one in the market.</p>
+  </div>
+  <div class="stakeholder-tabs">
+    <button class="tab-btn active" onclick="switchTab('internal', this)">Internal — Financial Controller, Sishen</button>
+    <button class="tab-btn" onclick="switchTab('external', this)">External — Corporate Investor, KIO</button>
+  </div>
+ 
+  <!-- Internal -->
+  <div class="tab-content active" id="tab-internal">
+    <div class="empathy-card">
+      <div class="empathy-quadrant">
+        <h3>Fears</h3>
+        <div class="empathy-item">Presenting a material variance she cannot trace to a source transaction</div>
+        <div class="empathy-item">An audit revealing contractor overbilling due to undetectable patterns</div>
+        <div class="empathy-item">Month-end reports reaching Group Finance with errors she had no power to prevent</div>
+      </div>
+      <div class="empathy-quadrant">
+        <h3>Constraints & Frustrations</h3>
+        <div class="empathy-item">Contractor billing, procurement approvals, and project tracking held in three separate platforms</div>
+        <div class="empathy-item">No automatic reconciliation between systems</div>
+        <div class="empathy-item">3–4 days of manual consolidation before analysis can begin at month-end</div>
+      </div>
+      <div class="empathy-quadrant">
+        <h3>Tries to Achieve</h3>
+        <div class="empathy-item">An accurate, real-time picture of all Rand spent across contracts and capital projects</div>
+        <div class="empathy-item">Ability to report to Group Finance with full confidence</div>
+        <div class="empathy-item">Time for strategic financial analysis rather than data consolidation</div>
+      </div>
+      <div class="empathy-quadrant">
+        <h3>What Success Looks Like</h3>
+        <div class="empathy-item">A single trusted dashboard with real-time anomaly detection and audit-ready outputs</div>
+        <div class="empathy-item">Spending most of her time on strategic analysis, not reconciliation</div>
+        <div class="empathy-item">Walking into a Governance Committee meeting and stating figures with full confidence</div>
+      </div>
+    </div>
+    <div class="scenario-box">
+      <h4>Live scenario — month-end, Sishen Mine</h4>
+      <p>A <strong>R45 million contractor invoice</strong> for the UHDMS Ore Handling System Modification arrives. To process it in SAP, she must verify procurement approval, milestone completion, site progress data, and budget allocation — each held in a different system. She spends her Friday evening manually reconciling PDFs to spreadsheets, still uncertain whether anything will surface in an audit six months later. She cannot answer a simple question — <strong>is this invoice correct?</strong> — without touching four systems, making phone calls, and accepting a margin of doubt she has no power to eliminate.</p>
+    </div>
+  </div>
+ 
+  <!-- External -->
+  <div class="tab-content" id="tab-external">
+    <div class="empathy-card">
+      <div class="empathy-quadrant">
+        <h3>Fears</h3>
+        <div class="empathy-item">Manual data consolidation producing inaccurate financial statements</div>
+        <div class="empathy-item">Governance blind spots remaining undisclosed until an audit surfaces them</div>
+        <div class="empathy-item">Contractor over-billing eroding earnings without early detection</div>
+        <div class="empathy-item">A JSE compliance failure creating regulatory and reputational risk</div>
+      </div>
+      <div class="empathy-quadrant">
+        <h3>Constraints & Frustrations</h3>
+        <div class="empathy-item">Only sees SAP outputs — no access to underlying mine-level transaction data</div>
+        <div class="empathy-item">Cannot independently verify whether reported figures reflect actual site transactions</div>
+        <div class="empathy-item">Heavily reliant on the audit opinion to validate management's representations</div>
+      </div>
+      <div class="empathy-quadrant">
+        <h3>Tries to Achieve</h3>
+        <div class="empathy-item">Confident investment decisions based on reliable, auditable financial information</div>
+        <div class="empathy-item">Transparency on all material operational, financial, and supply chain risks</div>
+        <div class="empathy-item">Assurance that reported figures are traceable to verified source data</div>
+      </div>
+      <div class="empathy-quadrant">
+        <h3>What Success Looks Like</h3>
+        <div class="empathy-item">Traceable, auditable data confirming strong governance and JSE regulatory compliance</div>
+        <div class="empathy-item">Financial statements that require no qualification, caveat, or restatement</div>
+        <div class="empathy-item">A system architecture that identifies risks early and protects capital value</div>
+      </div>
+    </div>
+    <div class="scenario-box">
+      <h4>Live scenario — semi-annual results review</h4>
+      <p>Following Kumba's semi-annual results, a corporate investor reviews the integrated report ahead of a portfolio committee meeting. The report flags a <strong>R180 million contractor cost variance</strong> at Sishen. The external auditor has issued a qualified opinion on a subset of contractor billing records, noting that independent verification was not possible due to fragmented systems. The investor must make a <strong>capital allocation decision</strong> with limited confidence in the reliability of the figures before them, and no mechanism to verify what lies beneath the reported numbers.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- SOLUTION PLACEHOLDER -->
+<section id="solution">
+  <div class="section-header">
+    <div class="section-tag">04 — Solution Concept</div>
+    <h2 class="section-title">The governance<br><em>intelligence layer</em></h2>
+    <div class="gold-divider"></div>
+    <p class="section-desc">This section will present the MVP concept, prototype, and value proposition developed with the full team in Phase 3.</p>
+  </div>
+  <div class="placeholder-container">
+    <div class="ph-inner">
+      <div class="ph-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <p class="ph-title">Solution content coming soon</p>
+      <p class="ph-desc">The ideation process, selected MVP concept, prototype artefact, feasibility assessment, and value proposition will be integrated here once finalised by the full group.</p>
+      <div class="ph-tags">
+        <span class="ph-tag">Ideation & Concept Selection</span>
+        <span class="ph-tag">MVP Prototype</span>
+        <span class="ph-tag">Value Proposition</span>
+        <span class="ph-tag">Feasibility Assessment</span>
+        <span class="ph-tag">Theory of Change</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">KELD Matrix Consulting</div>
+    <div class="footer-tagline">Governance · Integrity · Sustainability</div>
+  </div>
+  <div class="footer-meta">
+    <p>OBS 317 Group Assignment | Phase 3</p>
+    <p>Prepared for Kumba Iron Ore · Anglo American Group</p>
+    <p style="margin-top:0.6rem; opacity:0.5;">March – April 2026</p>
+  </div>
+</footer>
+ 
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
